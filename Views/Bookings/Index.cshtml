@@ -1,0 +1,70 @@
+@model IEnumerable<EventEaseApp.Models.Booking>
+
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+<h1>Bookings</h1>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <p>
+            <a asp-action="Create" class="btn btn-primary">Create New Booking</a>
+        </p>
+    </div>
+    <div class="col-md-6 text-end">
+        <form asp-action="Index" method="get" class="d-inline-flex">
+            <input type="text" name="searchString" class="form-control me-2" placeholder="Search by ID or Event Name" />
+            <button type="submit" class="btn btn-secondary">Search</button>
+        </form>
+    </div>
+</div>
+
+<table class="table table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>
+                @Html.DisplayNameFor(model => model.Venue)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Event)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BookingDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.BookingID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Venue.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Event.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BookingDate)
+            </td>
+            <td>
+                <span class="badge @(item.Status == "Confirmed" ? "bg-success" : "bg-warning")">
+                    @Html.DisplayFor(modelItem => item.Status)
+                </span>
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.BookingID" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a asp-action="Details" asp-route-id="@item.BookingID" class="btn btn-sm btn-outline-info">Details</a>
+                <a asp-action="Delete" asp-route-id="@item.BookingID" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
